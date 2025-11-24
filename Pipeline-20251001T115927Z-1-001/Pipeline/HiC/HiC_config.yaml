@@ -1,0 +1,12 @@
+samples:
+  sample1:
+    r1: "raw/sample1_R1.fastq.gz"
+    r2: "raw/sample1_R2.fastq.gz"
+  sample2:
+    r1: "raw/sample2_R1.fastq.gz"
+    r2: "raw/sample2_R2.fastq.gz"
+genome_index: "genome_index/genome"   # Bowtie2 格式的基因组索引前缀
+threads: 8                            # 可用的线程数
+bin_size: 10000                       # 构建矩阵时的 bin 大小（可根据需要调整）
+chrom_sizes: "genome.chrom.sizes"       # 染色体大小文件
+restriction_seq: "GATC"               # 限制性内切酶识别序列（如果适用）

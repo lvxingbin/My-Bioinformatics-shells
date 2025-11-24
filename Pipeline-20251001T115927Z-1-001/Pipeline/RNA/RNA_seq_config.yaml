@@ -1,0 +1,130 @@
+# config.yaml
+
+# --- Input Data ---
+# Directory containing raw FASTQ files
+# Make sure sample names below match the prefixes in this directory
+fastq_dir: "/home/Bioinfoshare/b-promoter/fqdata/sra"
+# Or maybe: "/home/Bioinfoshare/Isatis_indigotica_SongLan/RNA-seq" # Choose the correct one
+
+# Define samples. Use the base names you used in the loops.
+# We'll map these simple names to the potentially complex file names if necessary.
+# Using simple names like 'B1', 'Drep1' etc. as keys.
+# The values are the actual prefixes found in fastq_dir.
+samples:
+  BOF_1: "BOF_1"
+  BOF_2: "BOF_2"
+  BOF_3: "BOF_3"
+  BOF_4: "BOF_4"
+  BOF_5: "BOF_5"
+  C1: "C1"
+  C2: "C2"
+  C3: "C3"
+  s474: "s474"
+  s475: "s475"
+  s476: "s476"
+  CK_1: "CK_1"
+  CK_2: "CK_2"
+  CK_3: "CK_3"
+  CK_4: "CK_4"
+  CK_5: "CK_5"
+  s480: "s480"
+  s481: "s481"
+  s482: "s482"
+  s486: "s486"
+  s487: "s487"
+  s488: "s488"
+  s489: "s489"
+  s490: "s490"
+  s491: "s491"
+  HAWT-2: "HAWT-2"
+  HAWT-3: "HAWT-3"
+  HAWT-4: "HAWT-4"
+  HAWT-6: "HAWT-6"
+  HAca2-2: "HAca2-2"
+  HAca2-3: "HAca2-3"
+  HAca2-4: "HAca2-4"
+  HAca2-5: "HAca2-5"
+  HEWT-1: "HEWT-1"
+  HEWT-2: "HEWT-2"
+  HEWT-4: "HEWT-4"
+  HEWT-5: "HEWT-5"
+  HEca2-1: "HEca2-1"
+  HEca2-2: "HEca2-2"
+  HEca2-4: "HEca2-4"
+  HEca2-6: "HEca2-6"
+  NAWT-3: "NAWT-3"
+  NAWT-4: "NAWT-4"
+  NAWT-5: "NAWT-5"
+  NAWT-6: "NAWT-6"
+  NAca2-1: "NAca2-1"
+  NAca2-3: "NAca2-3"
+  NAca2-4: "NAca2-4"
+  NAca2-5: "NAca2-5"
+  NEWT-2: "NEWT-2"
+  NEWT-3: "NEWT-3"
+  NEWT-4: "NEWT-4"
+  NEWT-5: "NEWT-5"
+  NEca2-1: "NEca2-1"
+  NEca2-2: "NEca2-2"
+  NEca2-3: "NEca2-3"
+  NEca2-4: "NEca2-4"
+  SBOF_1: "SBOF_1"
+  SBOF_2: "SBOF_2"
+  SBOF_3: "SBOF_3"
+  SBOF_4: "SBOF_4"
+  SBOF_5: "SBOF_5"
+  T1: "T1"
+  T2: "T2"
+  T3: "T3"
+# Suffixes for paired-end reads (Check your actual file names!)
+# Option 1: based on first loop
+# fastq_suffix1: "_1.clean.fq.gz"
+# fastq_suffix2: "_2.clean.fq.gz"
+# Option 2: based on second loop / ATAC
+fastq_suffix1: "_1.fastq.gz"
+fastq_suffix2: "_2.fastq.gz"
+
+# --- References ---
+ref:
+  # HISAT2 index prefix (without .ht2 extensions)
+  hisat2_index: "/home/Bioinfoshare/b-promoter/fqdata/sra/fq"
+  # GTF annotation file
+  gtf: "/home/Bioinfoshare/b-promoter/fqdata/sra/fq.gtf"
+
+# --- Output ---
+# Main output directory for Snakemake results
+output_dir: "snakemake_rna_results"
+
+# --- Tool Parameters ---
+params:
+  trim_galore:
+    cores: 10
+    extra: "--illumina --paired" # --gzip is often default if input is .gz, --basename handled by Snakemake output
+  hisat2:
+    cores: 10
+    extra: "--dta-cufflinks"
+  samtools_view:
+    threads: 4 # Use @ for threads in samtools view/sort
+    mapq: 10
+    filter_flags: "4" # -F 4: filter unmapped
+  samtools_sort:
+    threads: 4
+  cuffdiff:
+    #cores: 8 # Adjust based on available resources, check cuffdiff docs for multi-threading option name (might be -p or -N)
+  cuffnorm:
+    cores: 50 # As per your script
+  cuffdiffget:
+    log2fc_threshold: 0.58
+    qvalue_threshold: 0.05
+
+# --- Cuffdiff Comparisons ---
+# Define the comparisons you want to run. Structure:
+# comparison_name: [ Label_Group1, Label_Group2, [SampleIDs_Group1], [SampleIDs_Group2] ]
+# SampleIDs must match the keys in the 'samples:' dictionary above.
+#cuffdiff_comparisons:
+   #BvsD: ["D", "B", ["Drep1", "Drep2", "Drep3"], ["B1", "B2", "B3"]]
+   #FvsD: ["D", "F", ["Drep1", "Drep2", "Drep3"], ["F1", "F2", "F3"]]
+   #RvsD: ["D", "R", ["Drep1", "Drep2", "Drep3"], ["R1", "R2", "R3"]]
+   #LvsD: ["D", "L", ["Drep1", "Drep2", "Drep3"], ["Lrep1", "Lrep2", "Lrep3"]]
+   # RvsF: ["F", "R", ["F1", "F2", "F3"], ["R1", "R2", "R3"]] # Uncomment if needed
+   # BvsL: ["L", "B", ["Lrep1", "Lrep2", "Lrep3"], ["B1", "B2", "B3"]] # Uncomment if needed

@@ -1,0 +1,43 @@
+samples:
+  MK291:
+    r1: "/home/Bioinfoshare/Isatis_indigotica_SongLan/Histone/MK291_R1.fq.gz"
+    r2: "/home/Bioinfoshare/Isatis_indigotica_SongLan/Histone/MK291_R2.fq.gz"
+  MK292:
+    r1: "/home/Bioinfoshare/Isatis_indigotica_SongLan/Histone/MK292_R1.fq.gz"
+    r2: "/home/Bioinfoshare/Isatis_indigotica_SongLan/Histone/MK292_R2.fq.gz"
+  MK293:
+    r1: "/home/Bioinfoshare/Isatis_indigotica_SongLan/Histone/MK293_R1.fq.gz"
+    r2: "/home/Bioinfoshare/Isatis_indigotica_SongLan/Histone/MK293_R2.fq.gz"
+  MK294:
+    r1: "/home/Bioinfoshare/Isatis_indigotica_SongLan/Histone/MK294_R1.fq.gz"
+    r2: "/home/Bioinfoshare/Isatis_indigotica_SongLan/Histone/MK294_R2.fq.gz"
+  MK295:
+    r1: "/home/Bioinfoshare/Isatis_indigotica_SongLan/Histone/MK295_R1.fq.gz"
+    r2: "/home/Bioinfoshare/Isatis_indigotica_SongLan/Histone/MK295_R2.fq.gz"
+  MK296:
+    r1: "/home/Bioinfoshare/Isatis_indigotica_SongLan/Histone/MK296_R1.fq.gz"
+    r2: "/home/Bioinfoshare/Isatis_indigotica_SongLan/Histone/MK296_R2.fq.gz"
+  MK297:
+    r1: "/home/Bioinfoshare/Isatis_indigotica_SongLan/Histone/MK297_R1.fq.gz"
+    r2: "/home/Bioinfoshare/Isatis_indigotica_SongLan/Histone/MK297_R2.fq.gz"
+  MK298:
+    r1: "/home/Bioinfoshare/Isatis_indigotica_SongLan/Histone/MK298_R1.fq.gz"
+    r2: "/home/Bioinfoshare/Isatis_indigotica_SongLan/Histone/MK298_R2.fq.gz"
+  MK299:
+    r1: "/home/Bioinfoshare/Isatis_indigotica_SongLan/Histone/MK299_R1.fq.gz"
+    r2: "/home/Bioinfoshare/Isatis_indigotica_SongLan/Histone/MK299_R2.fq.gz"
+  MK300:
+    r1: "/home/Bioinfoshare/Isatis_indigotica_SongLan/Histone/MK300_R1.fq.gz"
+    r2: "/home/Bioinfoshare/Isatis_indigotica_SongLan/Histone/MK300_R2.fq.gz"
+  MK301:
+    r1: "/home/Bioinfoshare/Isatis_indigotica_SongLan/Histone/MK301_R1.fq.gz"
+    r2: "/home/Bioinfoshare/Isatis_indigotica_SongLan/Histone/MK301_R2.fq.gz"
+  MK302:
+    r1: "/home/Bioinfoshare/Isatis_indigotica_SongLan/Histone/MK302_R1.fq.gz"
+    r2: "/home/Bioinfoshare/Isatis_indigotica_SongLan/Histone/MK302_R2.fq.gz"
+control:
+    r1: "/home/Bioinfoshare/Isatis_indigotica_SongLan/Histone/MK303_R1.fq.gz"
+    r2: "/home/Bioinfoshare/Isatis_indigotica_SongLan/Histone/MK303_R2.fq.gz"
+genome_index: "/home/Bioinfoshare/Isatis_indigotica_SongLan/RefGenome/Unreleased/Isatis.genome"
+genome_size: "2.81e8"
+threads: 16

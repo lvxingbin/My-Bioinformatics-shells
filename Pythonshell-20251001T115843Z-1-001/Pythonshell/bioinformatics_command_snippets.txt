@@ -1,0 +1,10 @@
+cat /home/LiangQ/*/cuffdiff.*/gene_exp.diff.* | grep -w Up | cut -f 1 | sort | uniq > up.ID.xls
+ls /home/LiangQ/*/*s.bam > Test.txt
+python cuffdiff.get.py /home/LiangQ/Lvxingbin/cuffdiff.LVSD/gene_exp.diff g
+ene_exp.diff.filitered
+
+cat gene_exp.diff.*| grep -w Up\|Down | cut -f 1 | sort | uniq > up_down.ID.xls
+fimo -oc outName MemeFile FastaSequence
+idr -s *narrowpeak
+cut -f1,2,3 idrValues.txt | sort -k1,1 -k2,2n > TMP
+cut -f8 cxl.gtf.Anno.txt|cut -d' ' -f1| sort |uniq
